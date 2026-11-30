@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.2.8 Multi-Site Struktur
+// @name SuperMAX 7.3.0 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.2.8
+// @version 7.3.0
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -14752,10 +14752,7 @@ streetDirectory: {
 "Rauxeler Weg":	    { districts: ["Reinickendorf"], localities: ["Tegel"] },
 "Ravenéstraße":	    { districts: ["Mitte"], localities: ["Gesundbrunnen"] }, // Spielplatz
 "Ravensberger Straße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Wilmersdorf"] },
-"Ravensteiner Promenade":	{ districts: ["Treptow-Köpenick"], localities: ["Friedrichshagen", "Köpenick"] },
-
-// PAUSE
-
+"Ravensteiner Promenade":	{ districts: ["Treptow-Köpenick"], localities: ["Köpenick"] },
 "Ravensteinstraße":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Mahlsdorf"] },
 "Ravenweg":	        { districts: ["Steglitz-Zehlendorf"], localities: ["Zehlendorf"] },
 "RAW-Gelände":	    { districts: ["Friedrichshain-Kreuzberg"], localities: ["Friedrichshain"] }, // Freizeit
@@ -14763,8 +14760,14 @@ streetDirectory: {
 "Rebenbrücke":	    { districts: ["Treptow-Köpenick"], localities: ["Altglienicke"] },
 "Rebenweg":	        { districts: ["Treptow-Köpenick"], localities: ["Altglienicke"] },
 "Rebhuhnweg":	    { districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] },
-"Reckeweg":	        { districts: ["Spandau"], localities: ["Falkenhagener Feld", "Staaken"] },
-
+"Reckeweg":	        { variants:  [
+                    { localities:["Falkenhagener Feld"],  white: ["am kiesteich", "am spektesee", "bötzowbahn", "kiesteich", "kleintierzuchtverein", "kletterturm", "labyrinth", "leuthingerweg", "martin buber", "martin-buber", "seegefelder weg", "senzker straße", "spektelake", "spektepark", "spektesee", "wolfshorst"] },
+                    { localities:["Staaken"],             white: ["am kiesteich", "felgenlake", "landwirtschaft", "seegefelder weg", "straße 393", "straße 396", "straße 603", "wolfshorst", "zum reckeweg"] },
+                    { localities:["Falkenhagener Feld", "Staaken"],
+                      segments:  [
+                    { from: 1,   to: 33,  parity: "both", locality: "Falkenhagener Feld" },
+                    { from: 35,  to: 144, parity: "both", locality: "Staaken" }]}
+                    ]},
 "Recklinghauser Weg":	    { districts: ["Spandau"], localities: ["Falkenhagener Feld"] },
 "Reclamweg":	    { districts: ["Spandau"], localities: ["Wilhelmstadt"] },
 "Recycling":	    { variants:  [
@@ -14789,8 +14792,16 @@ streetDirectory: {
 "Reformationsplatz":{ districts: ["Spandau"], localities: ["Spandau"] },
 "Regattastraße":	{ districts: ["Treptow-Köpenick"], localities: ["Grünau"] },
 "Regener Straße":	{ districts: ["Lichtenberg"], localities: ["Karlshorst"] },
-"Regensburger Straße":	    { districts: ["Charlottenburg-Wilmersdorf", "Tempelhof-Schöneberg"], localities: ["Lichtenrade", "Schöneberg", "Wilmersdorf"] },
-
+"Regensburger Straße":	    { variants:  [
+                    { localities:["Lichtenrade"],         white: ["abschnitt 47", "augsburger platz", "augsburger straße", "friedhof", "kirchhainer damm", "landshuter straße", "lichtenrade", "münchener straße", "nahariya", "nürnberger straße", "paradiesvögel", "tempelhof", "wittelbacherstraße", "zwergflamingo"] },
+                    { localities:["Schöneberg"],          white: ["ansbacher straße", "haveli", "hohenstaufenstraße", "landwirt", "motzstraße", "schöneberg", "tianfuzius", "viktoria-luise-platz", "welserstraße", "wingtsun", "winterfeldtstraße", "yogah"] },
+                    { localities:["Wilmersdorf"],         white: ["aventura", "bambergder straße", "bundesallee", "grainauer straße", "nachodstraße", "pianos", "prager straße", "spichernstraße", "wilmersdorf"] },
+                    { localities:["Schöneberg", "Wilmersdorf"],
+                      segments:  [
+                    { from: 1,   to: 7,   parity: "both", locality: "Schöneberg" },
+                    { from: 8,   to: 29,  parity: "both", locality: "Wilmersdorf" },
+                    { from: 30,  to: 35,  parity: "both", locality: "Schöneberg" }]}
+                    ]},
 "Regenwalder Weg":	{ districts: ["Reinickendorf"], localities: ["Heiligensee"] },
 "Regerstraße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Grunewald"] },
 "Reginenweg":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Lankwitz"] },
@@ -14818,6 +14829,8 @@ streetDirectory: {
 "Rehwiese":	        { districts: ["Steglitz-Zehlendorf"], localities: ["Nikolassee"] }, // Grünanlage
 "Reichartstraße":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] },
 "Reichenberger Straße":	    { districts: ["Friedrichshain-Kreuzberg", "Lichtenberg"], localities: ["Alt-Hohenschönhausen", "Kreuzberg"] },
+
+// PAUSE
 
 "Reichenhaller Straße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Schmargendorf"] },
 "Reichensteiner Weg":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Dahlem", "Lichterfelde"] },
@@ -17416,6 +17429,7 @@ streetDirectory: {
 "Spektegrrabensteg":{ districts: ["Spandau"], localities: ["Staaken"] },
 "Spektegrünzug":	{ districts: ["Spandau"], localities: ["Staaken"] }, // Grünanlage
 "Spektefeld":	    { districts: ["Spandau"], localities: ["Falkenhagener Feld"] },
+"Spektelake":	    { districts: ["Spandau"], localities: ["Falkenhagener Feld"] }, // Gewässer
 "Spektesee":	    { districts: ["Spandau"], localities: ["Falkenhagener Feld"] }, // Gewässer
 "Spekteweg":	    { districts: ["Spandau"], localities: ["Falkenhagener Feld", "Spandau"] },
 
@@ -20973,7 +20987,7 @@ const CFG_DEFAULTS = {
         { pattern: "#(?:Bertram von Boxberg|von Boxberg|Boxberg)\\b", flags: "gu", replacement: "Betram von Boxberg (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Marius Brey|Brey)\\b", flags: "gu", replacement: "Stellvertretender BV-Vorsteher Marius Brey (Die Linke)" },
         { pattern: "#(?:Marius Brey|Brey)\\b", flags: "gu", replacement: "Marius Brey (Die Linke)" },
-        { pattern: "##(?Ellen Ehmke|Ehmke)\\b", flags: "gu", replacement: "Ellen Ehmke (Die Linke), Stellvertretende Bürgermeisterin und Stadträtin für Stadtentwicklung und Bürgerdienste sowie in Vertretung für Soziales" },
+        { pattern: "##(?:Ellen Ehmke|Ehmke)\\b", flags: "gu", replacement: "Ellen Ehmke (Die Linke), Stellvertretende Bürgermeisterin und Stadträtin für Stadtentwicklung und Bürgerdienste sowie in Vertretung für Soziales" },
         { pattern: "#(?:Ellen Ehmke|Ehmke)\\b", flags: "gu", replacement: "Ellen Ehmke (Die Linke)" },
         { pattern: "##(?:Saskia Ellenbeck|Ellenbeck)\\b", flags: "gu", replacement: "Saskia Ellenbeck (Bündnis 90/Die Grünen), Stadträtin für Ordnung, Straßen, Grünflächen, Umwelt und Naturschutz" },
         { pattern: "#(?:Saskia Ellenbeck|Ellenbeck)\\b", flags: "gu", replacement: "Saskia Ellenbeck (Bündnis 90/Die Grünen)" },
