@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.3.0 Multi-Site Struktur
+// @name SuperMAX 7.3.1 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.3.0
+// @version 7.3.1
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -3700,7 +3700,7 @@ streetDirectory: {
 "Café Paula":       { districts: ["Pankow"], localities: ["Pankow"] }, // Gastronomie
 "Café Schwarzsauer":{ districts: ["Pankow"], localities: ["Prenzlauer Berg"] }, // Gastronomie
 "Cafeastraße":	    { districts: ["Neukölln"], localities: ["Britz"] },
-"Calandrelli-Anlage":	    { districts: ["Mitte"], localities: ["Tiergarten"] },
+"Calandrelli-Anlage":	    { districts: ["Mitte"], localities: ["Tiergarten"] }, // Grünanlage
 "Calandrellistraße":{ districts: ["Steglitz-Zehlendorf"], localities: ["Lankwitz"] }, // Spielplatz
 "Calauer Straße":	{ districts: ["Reinickendorf"], localities: ["Märkisches Viertel"] },
 "Calvinstraße":	    { variants:  [
@@ -4666,6 +4666,7 @@ streetDirectory: {
 "Edmund-Rumpler-Straße":	{ districts: ["Spandau"], localities: ["Kladow"] },
 "Edmundstraße":	    { districts: ["Neukölln"], localities: ["Neukölln"] },
 "Eduard-Bernstein-Weg":	    { districts: ["Spandau"], localities: ["Staaken"] },
+"Eduard-Müller-Platz":      { districts: ["Neukölln"], localities: ["Neukölln"] },
 "Eduard-Spranger-Promenade":{ districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] },
 "Eduardstraße":	    { districts: ["Lichtenberg"], localities: ["Rummelsburg"] },
 "Edwin-C.-Diltz-Straße":	{ districts: ["Steglitz-Zehlendorf"], localities: ["Nikolassee"] },
@@ -4860,6 +4861,7 @@ streetDirectory: {
                     { localities:["Biesdorf"],            white: ["hellersdorf", "luise-zietz-straße", "marzahn", "oberfeldstraße"] },
                     { localities:["Rummelsburg"],         white: ["begegnungsstätte", "enterprise", "jufaz", "kältehilfe", "kita", "leopoldstraße", "lichtenberg", "margaretenstraße", "münsterlandstraße", "nöldnerplatz", "sophies welt"] }
                     ]},
+"Ekensunder Platz":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Lichtenrade"] }, // Grünanlage
 "Ekensunder Weg":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Lichtenrade"] },
 "Ekhofplatz":	    { districts: ["Treptow-Köpenick"], localities: ["Köpenick"] },
 "Ekhofstraße":	    { districts: ["Treptow-Köpenick"], localities: ["Köpenick"] },
@@ -5924,7 +5926,10 @@ streetDirectory: {
 "Freisinger Straße":{ districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] },
 "Freitaler Straße":	{ districts: ["Neukölln"], localities: ["Rudow"] },
 "Freiwaldauer Weg":	{ districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] },
-"Freizeit ":        { districts: ["Reinickendorf"], localities: ["Reinickendorf"] }, // Kleingartenanlage
+"Freizeit":         { variants:  [
+                    { black:     ["freizeita", "freizeitb", "freizeitc", "freizeitd", "freizeite", "freizeitf", "freizeitforum", "freizeitg", "freizeith", "freizeithaus", "freizeiti", "freizeitj", "freizeitk", "freizeitl", "freizeitm", "freizeitn", "freizeito", "freizeitp", "freizeitpark", "freizeitq", "freizeitr", "freizeits", "freizeitt", "freizeittreff", "freizeitu", "freizeitv", "freizeitw", "freizeitz", "efreizeit", "hfreizeit", "nfreizeit", "rfreizeit", "seniorenfreizeit", "sfreizeit", "tfreizeit", "zfreizeit"] },
+                    { localities:["Reinickendorf"],       white: ["kga", "kleingarten", "kleingärten", "kolonie"] } // Kleingartenanlage
+                    ]},
 "Freizeitforum":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] }, // Kultur
 "Freizeitpark am SEZ":	    { districts: ["Friedrichshain-Kreuzberg"], localities: ["Friedrichshain"] },
 "Freizeitpark Lübars":	    { districts: ["Reinickendorf"], localities: ["Lübars"] }, // Grünanlage
@@ -5949,8 +5954,14 @@ streetDirectory: {
 "Friedastraße":	    { districts: ["Lichtenberg"], localities: ["Rummelsburg"] },
 "Friedbergstraße":	{ districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] },
 "Friedelstraße":	{ districts: ["Neukölln"], localities: ["Neukölln"] },
-"Frieden":	        { districts: ["Pankow"], localities: ["Weißensee"] }, // Kleingartenanlage
-"Friedenau":	    { districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] }, // S-Bahnhof
+"Frieden":	        { variants:  [
+                    { black:     ["friedena", "friedenau", "friedene", "friedenf", "friedeng", "friedenh", "friedenr", "friedens", "friedent", "friedenu", "efrieden", "hfrieden", "nfrieden", "rfrieden", "sfrieden", "tfrieden"] },
+                    { localities:["Weißensee"],           white: ["kga", "kleingarten", "kleingärten", "kolonie"] } // Kleingartenanlage
+                    ]},
+"Friedenau":	    { variants:  [
+                    { black:     ["friedenauer"] },
+                    { localities:["Schöneberg"],          white: ["s-bahnhof", "s-bahn", "s bahnhof", "bahnhof", "s-bahnstation"] } // S-Bahnhof
+                    ]},
 "Friedenauer Höhe":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Friedenau"] },
 "Friedenfelser Straße":	    { districts: ["Tempelhof-Schöneberg"], localities: ["Marienfelde"] },
 "Friedenhorster Straße":	{ districts: ["Lichtenberg"], localities: ["Friedrichsfelde"] },
@@ -5985,7 +5996,6 @@ streetDirectory: {
                     { from: 1,   to: 55,  parity: "both", locality: "Konradshöhe" }]}
                     ]},
 "Friedhof":         { variants:  [
-                    { white:     ["friedhofstraße"] },
                     { localities:["Adlershof"],           white: ["adlershof"] },
                     { localities:["Altglienicke"],        white: ["altglienicke"] },
                     { localities:["Alt-Hohenschönhausen"],white: ["hohenschönhausen", "st. andreas", "st. markus"] },
@@ -6560,6 +6570,7 @@ streetDirectory: {
 "Georg Kolbe Museum":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Westend"] }, // Museum
 "Georg-Kolbe-Museum":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Westend"] }, // Museum
 "George-C.-Marshall-Brücke":{ districts: ["Mitte"], localities: ["Tiergarten"] },
+"George-Catlett-Marshall-Brücke": { districts: ["Mitte"], localities: ["Tiergarten"] },
 "George-Caylay-Straße":	    { districts: ["Spandau"], localities: ["Kladow"] },
 "George-Grosz-Platz":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] },
 "Georgenkirchstraße":	    { districts: ["Friedrichshain-Kreuzberg"], localities: ["Friedrichshain"] },
@@ -7222,6 +7233,7 @@ streetDirectory: {
 "Große Sternallee":	{ districts: ["Mitte"], localities: ["Tiergarten"] },
 "Große-Leege-Straße":	    { districts: ["Lichtenberg"], localities: ["Alt-Hohenschönhausen"] },
 "Großenhainer Weg":	{ districts: ["Neukölln"], localities: ["Rudow"] },
+"Großer Herbergteich":	    { districts: ["Lichtenberg"], localities: ["Lichtenberg"] }, // Gewässer
 "Großer Rohrwall":	{ districts: ["Treptow-Köpenick"], localities: ["Schmöckwitz"] }, // Insel
 "Großer Spreering":	{ districts: ["Spandau"], localities: ["Haselhorst"] },
 "Großer Stadtparkteich":    { districts: ["Steglitz-Zehlendorf"], localities: ["Steglitz"] }, // Gewässer
@@ -8264,6 +8276,7 @@ streetDirectory: {
 "Heringer Straße":	{ districts: ["Lichtenberg"], localities: ["Lichtenberg"] },
 "Heringsdorfer Straße":	    { districts: ["Marzahn-Hellersdorf"], localities: ["Hellersdorf"] },
 "Herkomerstraße":	{ districts: ["Treptow-Köpenick"], localities: ["Plänterwald"] },
+"Herkulesbrücke":	{ districts: ["Mitte"], localities: ["Tiergarten"] },
 "Herkulesufer":	    { districts: ["Mitte"], localities: ["Tiergarten"] },
 "Hermann-Blankenstein-Park":	{ districts: ["Pankow"], localities: ["Prenzlauer Berg"] }, // Grünanlage
 "Hermann-Blankenstein-Straße":	{ districts: ["Pankow"], localities: ["Prenzlauer Berg"] },
@@ -8357,6 +8370,8 @@ streetDirectory: {
                     { localities:["Mahlsdorf"],           white: ["abschnitt 33", "bergedorfer straße", "best sabel", "best-sabel", "direktion 3", "frei und geborgen", "hellersdorf", "herderstraße", "hirschgarten", "hultschiner damm", "lessingstraße", "marzahn", "mechthildstraße", "roedernstraße", "roseggerstraße", "rotdornallee"] }
                     ]},
 "Herwigstraße":	    { districts: ["Pankow"], localities: ["Blankenburg"] },
+"Herzberg ":	    { districts: ["Lichtenberg"], localities: ["Lichtenberg"] }, // Berg (60 Meter)
+"Herzberge ":	    { districts: ["Lichtenberg"], localities: ["Lichtenberg"] }, // Grünanlage
 "Herzbergstraße":	{ variants:  [
                     { localities:["Fennpfuhl"],           white: ["bbc", "jugendclub", "jugendklub", "möllendorffstraße", "paul-zober-straße", "roederplatz", "vulkanstraße", "weißenseer weg", "wunderkinder"] },
                     { localities:["Lichtenberg"],         white: ["allee der kosmonauten", "am waserwerk", "diakonie", "dong xuan", "dudelsack", "ekl", "elektrokohle", "energie- und umwelttechnik", "evangelisches krankenhaus", "faupel", "herzberg", "hospiz", "industriegebiet", "königin elisabeth", "röder", "siegfriedstraße"] },
@@ -8451,6 +8466,7 @@ streetDirectory: {
 "Hinter der Post":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Biesdorf"] },
 "Hippelstraße":	    { districts: ["Neukölln"], localities: ["Britz"] },
 "Hiroshima-Steg":	{ districts: ["Mitte"], localities: ["Tiergarten"] },
+"Hiroshimasteg":	{ districts: ["Mitte"], localities: ["Tiergarten"] },
 "Hiroshimastraße":	{ districts: ["Mitte"], localities: ["Tiergarten"] },
 "Hirschberger Straße":	    { districts: ["Lichtenberg"], localities: ["Rummelsburg"] },
 "Hirschfelder Weg":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] },
@@ -9258,6 +9274,7 @@ streetDirectory: {
 "Johannes-Bobrowski-Straße":{ districts: ["Marzahn-Hellersdorf"], localities: ["Hellersdorf"] },
 "Johannes-Guthmann-Weg":	{ districts: ["Spandau"], localities: ["Kladow"] },
 "Johannes-Itten-Straße":	{ districts: ["Pankow"], localities: ["Weißensee"] },
+"Johanneskirche":	{ districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] }, // Sehenswürdigkeit
 "Johanneskirchplatz":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] },
 "Johannes-Kraaz-Straße":	{ districts: ["Treptow-Köpenick"], localities: ["Oberschöneweide"] },
 "Johannes-Kupke-Straße":	{ districts: ["Pankow"], localities: ["Rosenthal"] },
@@ -9334,6 +9351,7 @@ streetDirectory: {
 "Joseph-Joachim-Platz":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Grunewald"] },
 "Joseph-Schmidt-Straße":	{ districts: ["Neukölln"], localities: ["Neukölln"] },
 "Joseph-von-Eichendorff-Gasse":	{ districts: ["Mitte"], localities: ["Tiergarten"] },
+"Josephine-Baker-Garten": { districts: ["Mitte"], localities: ["Tiergarten"] }, // Grünanlage
 "Jostweg":	        { districts: ["Reinickendorf"], localities: ["Frohnau"] },
 "Jötunsteig":	    { districts: ["Pankow"], localities: ["Stadtrandsiedlung Malchow"] },
 "Jubiläumsapfelweg":{ districts: ["Pankow"], localities: ["Französisch Buchholz"] },
@@ -9592,7 +9610,10 @@ streetDirectory: {
 "Karl-Marx-Platz":	{ districts: ["Neukölln"], localities: ["Neukölln"] },
 "Karl-Marx-Straße":	{ districts: ["Neukölln"], localities: ["Neukölln"] },	// U-Bahnhof
 "Karl-Otto-Reinsch-Straße":	{ districts: ["Treptow-Köpenick"], localities: ["Adlershof"] },
-"Karlplatz":	    { districts: ["Mitte"], localities: ["Mitte"] },
+"Karlplatz":	    { variants:  [
+                    { localities:["Lichterfelde"],        white: ["baseler straße", "diakonissenhaus", "frau luske", "friedrichstraße", "kadettenweg", "lichterfelde west", "lichterfelde-west", "ringstraße", "spielplatz", "steglitz", "st. michael", "st.-michael"] },
+                    { localities:["Mitte"],               white: ["bundesverband", "charité", "friedrich-wilhelm-stadt", "luisenstraße", "naturschutzjugend", "reinhardstraße", "schumannstraße"] }
+                    ]},
 "Karl-Pokern-Straße":	    { districts: ["Treptow-Köpenick"], localities: ["Friedrichshagen"] },
 "Karlsbader Straße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Schmargendorf"] },
 "Karlsbergallee":	{ districts: ["Spandau"], localities: ["Gatow"] },
@@ -10269,6 +10290,7 @@ streetDirectory: {
 "Kolonnenstraße":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] },
 "Kölpiner Straße":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] },
 "Kolpiner Weg":	    { districts: ["Treptow-Köpenick"], localities: ["Rahnsdorf"] },
+"Kolpingplatz":	    { districts: ["Reinickendorf"], localities: ["Reinickendorf"] }, // Grünanlage
 "Kölpinseeweg":	    { districts: ["Spandau"], localities: ["Haselhorst"] },
 "Kombibad Gropiusstadt":	{ districts: ["Neukölln"], localities: ["Gropiusstadt"] },	// Badestelle
 "Kombibad Mariendorf":	    { districts: ["Tempelhof-Schöneberg"], localities: ["Mariendorf"] },	// Badestelle
@@ -10799,6 +10821,7 @@ streetDirectory: {
 "Kurt-Marzahn-Straße":	    { districts: ["Spandau"], localities: ["Gatow"] },
 "Kurt Mühlenhaupt Museum":	{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Kreuzberg"] }, // Museum
 "Kurt-Mühlenhaupt-Museum":	{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Kreuzberg"] }, // Museum
+"Kurt-Pfennig-Platz":       { districts: ["Tempelhof-Schöneberg"], localities: ["Tempelhof"] },
 "Kurt-Schumacher-Damm":	    { variants:  [
                     { localities:["Charlottenburg-Nord"], white: ["am heidebusch", "goerdelerdamm", "heckerdamm", "hinckeldey", "jakob-kaiser-platz", "jungfernheide", "saatwinkler damm", "siemensdamm", "tegeler weg"] },
                     { localities:["Reinickendorf"],       white: ["bauhaus", "berlin dankt frankreich", "clou", "kapweg", "kurt-schumacher-platz", "ollenhauerstraße", "scharnweberstraße", "straße 442", "straße 443", "wassertempel"] },
@@ -12701,6 +12724,7 @@ streetDirectory: {
 "Möserstraße":	    { districts: ["Pankow"], localities: ["Karow"] },
 "Mosischstraße":	{ districts: ["Treptow-Köpenick"], localities: ["Baumschulenweg"] },
 "Moßkopfring":	    { districts: ["Treptow-Köpenick"], localities: ["Schmöckwitz"] },
+"Mostphule":	    { districts: ["Lichtenberg"], localities: ["Alt-Hohenschönhausen"] }, // Gewässer
 "Motardstraße":	    { districts: ["Spandau"], localities: ["Siemensstadt"] },
 "Möthlower Straße":	{ districts: ["Spandau"], localities: ["Staaken"] },
 "Mottlaupfad":	    { districts: ["Reinickendorf"], localities: ["Heiligensee"] },
@@ -13717,7 +13741,7 @@ streetDirectory: {
 "Otto-Erich-Straße":{ districts: ["Steglitz-Zehlendorf"], localities: ["Wannsee"] },
 "Otto-Franke-Straße":	    { districts: ["Treptow-Köpenick"], localities: ["Adlershof"] },
 "Otto-Grüneberg-Weg":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] },
-"Otto-Hahn-Platz":  { districts: ["Steglitz-Zehlendorf"], localities: ["Wannsee"] },
+"Otto-Hahn-Platz":  { districts: ["Steglitz-Zehlendorf"], localities: ["Dahlem"] },
 "Ottokarstraße":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Tempelhof"] },
 "Otto-Krüger-Zeile":{ districts: ["Treptow-Köpenick"], localities: ["Oberschöneweide"] },
 "Otto-Ludwig-Straße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] },
@@ -14077,6 +14101,7 @@ streetDirectory: {
                     ]},
 "Pestalozzi Fröbel Haus ":  { districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] }, // Schule
 "Pestalozzi-Fröbel-Haus ":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] }, // Schule
+"Pestalozziplatz":  { districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] },
 "Pestalozzistraße":	{ variants:  [
                     { localities:["Charlottenburg"],      white: ["abschnitt 25", "a-trane", "antiquariat", "bleibtreustraße", "came bridge", "charlotte wolff", "charlotte-wolff", "düwall", "eichendorff", "filmantiquariat", "fritschestraße", "froschwiese", "goethestraße", "grolmannstraße", "hartwig", "jazz-club", "job point", "job-point", "kaiser-friedrich-straße", "kantstraße", "knesebeckstraße", "leibnizstraße", "savignyplatz", "schlüterstraße", "seniorenheim", "streifensandstraße", "suarezstraße", "synagoge", "trinitatis", "vhs", "volkshochschule", "weimarer straße", "wielandstraße", "wilmersdorfer straße", "windscheidstraße"] },
                     { localities:["Köpenick"],            white: ["domusvita", "drachenwiese", "glienicker straße", "jokerbowl", "köllnische vorstadt", "köllnischen vorstadt", "mahlower straße", "pflegewohngemeinschaft", "rudower straße", "vollkropfgraben"] },
@@ -14183,6 +14208,7 @@ streetDirectory: {
 "Philosophenweg":	{ districts: ["Lichtenberg"], localities: ["Lichtenberg"] },
 "Phloxstraße":	    { districts: ["Marzahn-Hellersdorf"], localities: ["Mahlsdorf"] },
 "Phöbener Steig":	{ districts: ["Spandau"], localities: ["Staaken"] },
+"Piano-See":        { districts: ["Mitte"], localities: ["Tiergarten"] }, // See
 "Picardieweg":	    { districts: ["Pankow"], localities: ["Blankenfelde"] },
 "Pichelsberg":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Westend"] },	// S-Bahnhof
 "Pichelssee":       { districts: ["Spandau"], localities: ["Wilhelmstadt"] }, // See
@@ -14564,6 +14590,7 @@ streetDirectory: {
 "Puttkamerstraße":	{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Kreuzberg"] },
 "Püttlinger Straße":{ districts: ["Marzahn-Hellersdorf"], localities: ["Biesdorf"] },
 "Pyramidenring":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] },
+"Pyramidenringbrücke":	    { districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] },
 "Pyronale":	        { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Westend"] }, // Event
 //// Q /////////////
 "qu:alle":	        { districts: ["Spandau"], localities: ["Spandau"] }, // Freizeit
@@ -14828,15 +14855,27 @@ streetDirectory: {
 "Rehsprung":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Nikolassee"] },
 "Rehwiese":	        { districts: ["Steglitz-Zehlendorf"], localities: ["Nikolassee"] }, // Grünanlage
 "Reichartstraße":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Schöneberg"] },
-"Reichenberger Straße":	    { districts: ["Friedrichshain-Kreuzberg", "Lichtenberg"], localities: ["Alt-Hohenschönhausen", "Kreuzberg"] },
-
-// PAUSE
-
+"Reichenberger Straße":	    { variants:  [
+                    { localities:["Alt-Hohenschönhausen"],white: ["abschnitt 14", "ärztehaus", "blankenburg", "direktion 1", "elisabeth", "friedhof", "herzberge", "konrad-wolf-straße", "küstriner straße", "lichtenberg", "obersee", "pagella", "pflegezentrum", "simon-bolivar-straße", "st. andreas", "st.-andreas", "st. hedwig", "st.-hedwig", "st. markus", "st.-markus", "st. pius", "st.-pius", "strausberger straße", "virchow", "werneuchener straße", "wundertüte"] },
+                    { localities:["Kreuzberg"],           white: ["admiralstraße", "arabica", "argument", "carvalho", "chip", "delirio", "elterncafé", "erkelenzdamm", "five elephant", "fixpunkt", "forster straße", "fraenkelufer", "fuchstreff", "gerhart hauptmann", "gerhart-hauptmann", "glasweise", "glogauer straße", "hunsrück", "jugendhaus", "kottbusser tor", "kreuzberg", "landwehrkanal", "lausitzer straße", "liegnitzerstraße", "manteuffelstraße", "mariannenstraße", "maybachufer", "ohlauer straße", "paul-linke-ufer", "q-tip", "ratiborststraße", "records", "regenbogenfabrik", "reichen burger", "ritterstraße", "segitzdamm", "seniorenheim", "skalitzer straße", "the pit", "vertical", "vinera", "wiener straße"] }
+                    ]},
 "Reichenhaller Straße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Schmargendorf"] },
-"Reichensteiner Weg":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Dahlem", "Lichterfelde"] },
+"Reichensteiner Weg":	    { variants:  [
+                    { localities:["Dahlem"],              white: ["altensteinstraße", "diakonisches werk", "ehrenbergstraße", "ekd", "fliednerweg", "jugendgesundheitsdienst", "otto-hahn-platz", "schwendenerstraße", "wichernstraße", "zehlendorf"] },
+                    { localities:["Lichterfelde"],        white: ["b1", "athene", "berghof", "biegel", "conflict", "steglitz", "unter den eichen"] },
+                    { localities:["Dahlem", "Lichterfelde"],
+                      segments:  [
+                    { from: 1,   to: 22,  parity: "both", locality: "Lichterfelde" },
+                    { from: 24,  to: 41,  parity: "both", locality: "Dahlem" }]}
+                    ]},
 "Reichnerweg":	    { districts: ["Tempelhof-Schöneberg"], localities: ["Lichtenrade"] },
-"Reichpietschufer":	{ districts: ["Friedrichshain-Kreuzberg", "Mitte"], localities: ["Kreuzberg", "Tiergarten"] },
-
+"Reichpietschufer":	{ variants:  [
+                    { localities:["Kreuzberg"],           white: ["gabriele-tergit-promenade", "hallesches ufer", "köthener brücke", "köthener straße", "kreuzberg", "schöneberger straße"] },
+                    { localities:["Tiergarten"],          white: ["b1", "b96", "appellplatz", "bauhaus", "behinderte", "bendlerbrücke", "bibliothek", "bissingzeile", "botschaft", "bundesamt", "bundesministerium", "bundeswehr", "calandrelli", "george-catlett-marshall-brücke", "giz", "herkules", "hildebrandstraße", "hiroshima", "hitzigallee", "ibero", "kantine", "köbisstraße", "landesvertretung", "linkstraße", "neue nationalgalerie", "piano-see", "potsdamer brücke", "potsdamer platz", "potsdamer straße", "shell-haus", "spreebogen", "stauffenbergstraße", "theaterufer", "tiergarten", "villa von der heydt", "von-der-heydt-straße", "werkstatt", "wzb"] },
+                    { localities:["Kreuzberg", "Tiergarten"],
+                      segments:  [
+                    { from: 20,  to: 92,  parity: "even", locality: "Tiergarten" }]}
+                    ]},
 "Reichsbahnsiedlung":	    { districts: ["Neukölln"], localities: ["Britz"] }, // Kiez
 "Reichsbahnstraße":	{ districts: ["Steglitz-Zehlendorf"], localities: ["Wannsee"] },
 "Reichsforschungssiedlung": { districts: ["Spandau"], localities: ["Haselhorst"] }, // Kiez
@@ -14860,8 +14899,11 @@ streetDirectory: {
 "Reinerzstraße":	{ districts: ["Charlottenburg-Wilmersdorf"], localities: ["Grunewald"] },
 "Reinfarnweg":	    { districts: ["Tempelhof-Schöneberg"], localities: ["Marienfelde"] },
 "Reinhardsbrunner Straße":	{ districts: ["Lichtenberg"], localities: ["Lichtenberg"] },
-"Reinhardtstraße":	{ districts: ["Mitte", "Tempelhof-Schöneberg"], localities: ["Mitte", "Tempelhof"] },
-
+"Reinhardtplatz":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Marienfelde"] }, // Grünanlage
+"Reinhardtstraße":	{ variants:  [
+                    { localities:["Mitte"],               white: ["albrechtstraße", "am zirkus", "bfb", "blomqvist", "botschaft", "bund der steuerzahler", "bundesverband", "casa azul maison bleue", "charité", "claire-waldoff-straße", "costa rica",  "cultural", "eisenbahnen", "freie berufe", "freien berufe", "freier berufe", "friedrichstadt", "friedrichstraße", "gesamtverband", "gewerbeverband", "johannisstraße", "kapelle-ufer",  "karlplatz", "konrad-adenauer-straße", "luisenstraße", "margarete-steffin-straße", "marienstraße", "mittelstand", "netzwerk", "neues tor", "reichsbahnbunker", "reingenuss", "ribelle", "ryce", "schienenjobs", "schiffbauerdamm", "schumannstraße", "selbstständige", "stadtbahn", "subke", "virchow", "ziegelstraße"] },
+                    { localities:["Tempelhof"],           white: ["b96", "abschnitt 44", "alt-tempelhof", "berlinickeplatz", "dorfkirche", "lehnepark", "luise-henriette-straße", "maulwurf", "mirabella", "parkstraße", "tempelhofer damm", "wenckebach"] }
+                    ]},
 "Reinholdstraße":	{ districts: ["Neukölln"], localities: ["Neukölln"] },
 "Reinickendorfer Straße":	{ districts: ["Mitte"], localities: ["Wedding"] },	// U-Bahnhof
 "Reinickes Hof":	{ districts: ["Reinickendorf"], localities: ["Reinickendorf"] },
@@ -14876,8 +14918,10 @@ streetDirectory: {
 "Reiterbrücke":	    { districts: ["Mitte"], localities: ["Tiergarten"] },
 "Relingstraße":	    { districts: ["Treptow-Köpenick"], localities: ["Grünau"] },
 "Rellstabweg":	    { districts: ["Spandau"], localities: ["Staaken"] },
-"Rembrandtstraße":	{ districts: ["Marzahn-Hellersdorf", "Tempelhof-Schöneberg"], localities: ["Mahlsdorf", "Schöneberg"] },
-
+"Rembrandtstraße":	{ variants:  [
+                    { localities:["Mahlsdorf"],           white: ["abschnitt 33", "albrecht-dürer-straße", "bremer straße", "direktion 3", "dürergärten", "evangelisch", "frans-hals", "hellersdorf", "landsberger straße", "lemkestraße", "lenbachstraße", "mahlsdorf", "menzelstraße", "sudermannstraße", "walter-leistikow-weg"] },
+                    { localities:["Schöneberg"],          white: ["a103", "beckerstraße", "begasstraße", "chapel of prayer", "cranachstraße", "dürerplatz", "friedenau", "friedenauer brücke", "genussmeister", "meins", "menzelstraße", "ministry", "prignitz", "rubensstraße", "saarstraße", "schöneberg", "stadtteiltreff", "traumfänger", "vorarlberger damm"] }
+                    ]},
 "Remscheider Straße":	    { districts: ["Spandau"], localities: ["Falkenhagener Feld"] },
 "Remstaler Straße":	{ districts: ["Reinickendorf"], localities: ["Frohnau"] },
 "Renaissance-Theater":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] }, // Bühne
@@ -14896,8 +14940,17 @@ streetDirectory: {
 "Republik Frank und Frei":	{ districts: ["Mitte"], localities: ["Mitte"] }, // Biergarten
 "Reriker Straße":	{ districts: ["Lichtenberg"], localities: ["Neu-Hohenschönhausen"] },
 "Resedenstraße":	{ districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] },
-"Residenzstraße":	{ districts: ["Mitte", "Reinickendorf"], localities: ["Gesundbrunnen", "Reinickendorf"] }, // U-Bahnhof
-
+"Residenz-Passage": { districts: ["Reinickendorf"], localities: ["Reinickendorf"] }, // Handel
+"Residenzstraße":	{ variants:  [
+                    { localities:["Gesundbrunnen"],       white: ["caritas", "drk", "hanne sobek", "hanne-sobek", "hansastraße", "hirten", "kleiderkammer", "klinik", "kloster", "maria regina", "osloer straße", "reginhard", "schwedenstraße", "tromsöer straße"] },
+                    { localities:["Reinickendorf"],       white: ["u-bahnhof", "u-bahn", "u bahnhof", "bahnhof", "u-bahnstation"] }, // U-Bahnhof
+                    { localities:["Reinickendorf"],       white: ["adventkapelle", "alt-reinickendorf", "amendestraße", "deutsche straße", "emmentaler straße", "fahlanfdgasse", "fotografen", "franz-neumann-platz", "friedrich-wilhelm-straße", "georg schlesinger", "georg-schlesinger", "gesundheitszentrum", "grünrockweg", "hausotterstraße", "holländerstraße", "kopenhagener straße", "klemkestraße", "kolpingplatz", "la marina", "letteallee", "lettekiez", "lettekolonie", "lindauer allee", "luftballon", "marktstraße", "mittelbruchzeile", "pankower allee", "raschdorffstraße", "resi", "residenz-passage", "ritterlandweg", "rorschacher zeile", "schadenzentrum", "schäfersee", "simmelstraße", "spatzennest", "stargardtstraße", "teen challenge", "thaterstraße", "tüv nord"] },
+                    { localities:["Gesundbrunnen", "Reinickendorf"],
+                      segments:  [
+                    { from: 1,   to: 74,  parity: "both", locality: "Reinickendorf" },
+                    { from: 76,  to: 90,  parity: "both", locality: "Gesundbrunnen" },
+                    { from: 91,  to: 156, parity: "both", locality: "Reinickendorf" }]}
+                    ]},
 "Resselsteig":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Lichterfelde"] },
 "Restaurant Baret":	{ districts: ["Mitte"], localities: ["Mitte"] }, // Dachterrasse Humboldtforum
 "Rethelstraße":	    { districts: ["Treptow-Köpenick"], localities: ["Plänterwald"] },
@@ -14913,8 +14966,10 @@ streetDirectory: {
 "Reuterpark":	    { districts: ["Neukölln"], localities: ["Neukölln"] },
 "Reuterpfad":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Grunewald"] },
 "Reuterplatz":	    { districts: ["Neukölln"], localities: ["Neukölln"] },
-"Reuterstraße":	    { districts: ["Neukölln", "Reinickendorf"], localities: ["Neukölln", "Reinickendorf"] },
-
+"Reuterstraße":	    { variants:  [
+                    { localities:["Neukölln"],            white: ["abschnitt 55", "blueberry", "boddinplatz", "boddinstraße", "ceramic", "donaustraße", "erlanger straße", "fatma & frieda", "flughafenkiez", "flughafenstraße", "hermann boddin", "hermann-boddin", "hilbert", "hobrechtstraße", "imam", "karl-marx-grill", "karl-marx-straße", "kinderladen", "kingdom", "lach und krach", "lenaustraße", "liberdastraße", "moschee", "nansenstraße", "neukölln", "pannierstraße", "pflügerstraße", "rahim", "reuterplatz", "rixdorf", "riza", "rollbergsiedlung", "sasarsteig", "sonnenallee", "sonnenkids", "weserstraße", "yildrim"] },
+                    { localities:["Reinickendorf"],       white: ["bbiz", "bertthezène", "blankestraße", "cité", "dankes-nazareth", "friedhof", "friedrich-karl-straße", "gottharstraße", "großkopfstraße", "ollenhauerstraße", "reinickendorf", "scharnweberstraße", "schweinekopf", "zicke zacke"] }
+                    ]},
 "Reutlinger Straße":{ districts: ["Steglitz-Zehlendorf"], localities: ["Steglitz"] },
 "Revaler Straße":	{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Friedrichshain"] },
 "Rex-Waite-Straße":	{ districts: ["Spandau"], localities: ["Kladow"] },
@@ -14939,9 +14994,27 @@ streetDirectory: {
 "Rhenaniastraße":	{ districts: ["Spandau"], localities: ["Haselhorst"] },
 "Rhenser Weg":	    { districts: ["Lichtenberg"], localities: ["Karlshorst"] },
 "Rhinower Straße":	{ districts: ["Pankow"], localities: ["Prenzlauer Berg"] },
-"Rhinstraße":	    { districts: ["Lichtenberg", "Marzahn-Hellersdorf", "Tempelhof-Schöneberg"], localities: ["Alt-Hohenschönhausen", "Friedrichsfelde", "Lichtenberg", "Lichtenrade", "Marzahn"] }, // Alte Rhinstraße NUR in Marzahn
-
-"Rhinstraßenbrücke":{ districts: ["Lichtenberg"], localities: ["Alt-Hohenschönhausen"] },
+"Rhinstraße":	    { variants:  [
+                    { localities:["Alt-Hohenschönhausen"],white: ["allendorfer weg", "blumeninsel", "dorffriedhof", "gärtnerei", "gärtnerstraße", "hauptstraße", "heckelberger ring", "hohenschönhausener rhinstraßenbrücke", "industriebahn", "lichtenberg", "marzahner straße", "mostphule", "philippuskapelle", "plauener straße", "rhinstraßenbrücke", "straße 109", "straße 133", "straße 134", "straße 150", "straße 155", "straße 156", "straße 158", "taborkirche", "treffurter straße", "vertragsarbeiter", "wartenberger straße", "witzenhauser straße", "wohnheime", "worbiser straße"] },
+                    { localities:["Friedrichsfelde"],     white: ["alter friedhof", "alt-friedrichsfelde", "am mühlenberg", "am tierpark", "druckerhöhung", "friedrichsfelde ost", "hohenschönhauser weg", "howoge", "lichtenberg", "marzahner chaussee", "mühlberg", "rosenfelder ring", "seddiner passagen", "seddiner straße"] },
+                    { localities:["Lichtenberg"],         white: ["allee der kosmonauten", "arendsweg", "berlinovo", "bielefeldt", "bluestar", "friedrichsfelde", "gospel", "gsl", "h3ko", "herzberg", "landsberger allee", "lichtenberg", "paul-singer-straße", "rechenzentrum", "rhinspatzen", "selgros", "studentenapartments", "zentralfriedhof"] },
+                    { localities:["Lichtenrade"],         white: ["abschnitt 47", "annedore leber", "annedore-leber", "barnetstraße", "bodmerstraße", "carl zeiss", "carl-zeiss", "dossestraße", "ekensunder platz", "gebertgraben", "grimmstraße", "nuthestraße", "rieflerstraße", "rotenkruger weg", "schichauweg", "steinchen", "steinstraße", "tempelhof"] },
+                    { localities:["Marzahn"],             white: ["allee der kosmonauten", "alte rhinstraße", "bahnhof", "bahnsteig", "camping", "fortuna", "friedrichsfelde nord", "friedrichsfelde ost", "heizkraftwerk", "jobcenter", "jugendberufsagentur", "landsberger allee", "marzahn", "meeraner straße", "mercedes", "nördliche rhinstraßenbrücke", "ostbahn", "pyramide", "schwenk", "südliche rhinstraßenbrücke", "thw", "umspannwerk", "vattenfall", "weber"] },
+                    { localities:["Alt-Hohenschönhausen", "Friedrichsfelde", "Lichtenberg", "Marzahn"],
+                      segments:  [
+                    { from: 1,   to: 21,  parity: "odd",  locality: "Friedrichsfelde" },
+                    { from: 2,   to: 16,  parity: "even", locality: "Friedrichsfelde" },
+                    { from: 40,  to: 140, parity: "even", locality: "Marzahn" },
+                    { from: 47,  to: 165, parity: "odd",  locality: "Lichtenberg" },
+                    { from: 175, to: 185, parity: "odd",  locality: "Alt-Hohenschönhausen" },
+                    { from: 190, to: 190, parity: "even", locality: "Alt-Hohenschönhausen" }]}
+                    ]},
+"Rhinstraßenbrücke":{ variants:  [
+                    { localities:["Alt-Hohenschönhausen"],white: ["ferdinand-schultze-straße", "friedrichsfelde", "gleichrichterwerk", "hohenschönhausener", "industriebahn", "lichtenberg", "marzahner straße", "plauener straße", "straße 109", "straße 133", "straße 134", "straße 150", "straße 155", "straße 158", "tegel"] }, // Hohenschönhausener Rhinstraßenbrücke
+                    { localities:["Friedrichsfelde"],     white: ["alter friedhof", "bahnhof", "friedrichsfelde", "friedrichsfelde ost", "lichtenberg", "mühlberg", "rosenfelder ring", "seddiner passage", "seddiner straße", "stadtmission", "südliche"] }, // Südliche Rhinstraßenbrücke
+                    { localities:["Marzahn"],             white: ["arendsweg", "friedrichsfelde", "grenzgraben", "herzberge", "landsberger allee", "lichtenberg", "marzahn", "meeraner straße", "mercedes", "nördliche", "pyramidenringbrücke", "umspannwerk"] }, // Nördliche Rhinstraßenbrücke
+                    { localities:["Marzahn"],             white: ["bahnhof", "bahnsteig", "friedrichsfelde nord", "friedrichsfelde ost", "marzahn", "ostbahn", "südliche"] } // Südliche Rhinstraßenbrücke
+                    ]},
 "Rhizomatische Brücke":	    { districts: ["Neukölln"], localities: ["Britz"] },
 "Rhoda-Erdmann-Park":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Grunewald"] }, // Grünanlage
 "Rhodeländerweg":	{ districts: ["Neukölln"], localities: ["Rudow"] },
@@ -14960,7 +15033,11 @@ streetDirectory: {
 "Richard-Ermisch-Straße":	{ districts: ["Pankow"], localities: ["Prenzlauer Berg"] },
 "Richard-Hilliges-Weg":	    { districts: ["Treptow-Köpenick"], localities: ["Rahnsdorf"] },
 "Richard-Hörnke-Weg":	    { districts: ["Treptow-Köpenick"], localities: ["Rahnsdorf"] },
-"Richard-Kolkwitz-Weg":	    { districts: ["Lichtenberg"], localities: ["Friedrichsfelde", "Karlshorst"] },
+"Richard-Kolkwitz-Weg":	    { variants:  [
+                    { localities:["Biesdorf"],            white: ["außenring", "biesdorf süd", "biesdorf-süd", "dauergarten", "debenzer straße", "gleichrichterwerk", "marzahn", "schackelsterstraße", "stralsunder kurve"] },
+                    { localities:["Friedrichsfelde"],     white: ["am tierpark", "lichtenberg", "ontarioseestraße", "stralsunder kurve", "tierpark", "wirtschaftshof"] },
+                    { localities:["Karlshorst"],          white: ["bekowweg", "horterweg", "karlshorster friedhof", "kötztinger straße", "lichtenberg", "neuer friedhof", "roßmäßlerstraße", "seifertweg", "tierfriedhof", "treskowallee", "ursula-goetze-straße", "wiesengrund", "zwieseler straße"] }
+                    ]},
 "Richard-Münch-Straße":	    { districts: ["Spandau"], localities: ["Staaken"] },
 "Richardpark":	    { districts: ["Neukölln"], localities: ["Neukölln"] },
 "Richardplatz":	    { districts: ["Neukölln"], localities: ["Neukölln"] },
@@ -14975,11 +15052,25 @@ streetDirectory: {
 "Richard-Wagner-Straße":	{ districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] },	// Spielplatz
 "Richard-Willstätter-Straße":	{ districts: ["Treptow-Köpenick"], localities: ["Adlershof"] },
 "Richnowstraße":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Tempelhof"] },
-"Richterstraße":	{ districts: ["Tempelhof-Schöneberg", "Treptow-Köpenick"], localities: ["Bohnsdorf", "Grünau", "Mariendorf"] },
-
+"Richterstraße":	{ variants:  [
+                    { localities:["Bohnsdorf"],           white: ["am falkenberg", "bruno-taut-straße", "falkenberg", "gründerstraße", "kirchsteig", "plumpengraben", "taut passage", "taut-passage", "treptow", "vorwerk"] },
+                    { localities:["Grünau"],              white: ["adlergestell", "bahnhof", "buntzelstraße", "büxensteinallee", "grünau", "köpenick", "wassersportallee"] },
+                    { localities:["Mariendorf"],          white: ["alt-mariendorf", "blümelteich", "domicil", "küterstraße", "mariendorfer damm", "pflegeheim", "prinzenstraße", "prühßstraße", "rathausstraße", "seniorenzentrum", "tempelhof", "volkspark", "wildwest"] },
+                    { localities:["Bohnsdorf", "Grünau"],
+                      segments:  [
+                    { from: 1,   to: 9,   parity: "both", locality: "Bohnsdorf" },
+                    { from: 11,  to: 13,  parity: "both", locality: "Grünau" }]}
+                    ]},
+"Richterteich":	    { districts: ["Tempelhof-Schöneberg"], localities: ["Mariendorf"] }, // Gewässer
 "Rickenweg":	    { districts: ["Reinickendorf"], localities: ["Heiligensee"] },
-"Ridbacher Straße":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Kaulsdorf", "Mahlsdorf"] },
-
+"Ridbacher Straße":	{ variants:  [
+                    { localities:["Kaulsdorf"],           white: ["aufbau", "boulevard", "grottkauer straße", "güstrower straße", "heinrich-grüber-straße", "hellersdorf", "hirtschulzstraße", "jugendwerk", "kastanienallee", "nossener straße", "robert-koch-straße", "rudolf-virchow-straße", "slabystraße", "strindbergstraße", "sudermannstraße", "tolkmittstraße", "tschudistraße", "wernersee", "wernerstraße"] },
+                    { localities:["Mahlsdorf"],           white: ["briesener weg", "fauststraße", "giesestraße", "hellersdorf", "höhnower straße", "jacques-offenbach-platz", "rohrpfuhl", "siegfriedstraße"] },
+                    { localities:["Kaulsdorf", "Mahlsdorf"],
+                      segments:  [
+                    { from: 1,   to: 22,  parity: "both", locality: "Mahlsdorf" },
+                    { from: 23,  to: 140, parity: "both", locality: "Kaulsdorf" }]}
+                    ]},
 "Riebekeweg":	    { districts: ["Treptow-Köpenick"], localities: ["Köpenick"] },
 "Riebener Weg":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Zehlendorf"] },
 "Riedemannweg":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg-Nord"] },
@@ -15013,8 +15104,11 @@ streetDirectory: {
                     { localities:["Friedrichshain"],      white: ["alt-stralau", "caroline-tübbecke-ufer", "elsenbrücke", "friedrichshain", "kynaststraße", "nord", "nörd", "oberspree", "ost", "öst", "ostkreuz", "parkwegbrücke"] },
                     { localities:["Westend"],             white: ["a100", "am westkreuz", "charlottenburg", "dreieck", "funkturm", "halenseestraße", "süd", "west"] },
                     ]},
-"Ringbahnstraße":	{ districts: ["Charlottenburg-Wilmersdorf", "Neukölln", "Tempelhof-Schöneberg"], localities: ["Halensee", "Neukölln", "Tempelhof"] },
-
+"Ringbahnstraße":	{ variants:  [
+                    { localities:["Halensee"],            white: ["abschnitt 24", "charlottenburg", "direktion 2", "esstisch", "georg-wilhelm-straße", "halensee", "heilbronner straße", "henriettenplatz", "kurfürstendamm", "lützenstraße", "station ringbahn", "wasserturm", "wir um vier"] },
+                    { localities:["Neukölln"],            white: ["abschnitt 55", "albrecht dürer", "albrecht-dürer", "direktion 5", "eduard-müller-platz", "hertabrücke", "hertastraße", "karl-marx-straße", "lahnstraße", "neukölln", "silbersteinstraße", "st. josefsheim", "st.-josefsheim"] },
+                    { localities:["Tempelhof"],           white: ["a100", "abschnitt 44", "adam's eck", "alboinstraße", "alt-tempelhof", "aveato", "betriebshof", "boelckestraße", "borussiastraße", "bsr", "direktion 4", "felixstraße", "germaniastraße", "kurt-pfennig-platz", "luise henriette", "luise-henriette", "mannteuffelstraße", "neue straße", "reichspostzentralamt", "schöneberger straße", "sennockstraße", "tempelhof", "tempelhofer damm", "tempelhofer feld"] },
+                    ]},
 "Ring-Center":	    { districts: ["Friedrichshain-Kreuzberg"], localities: ["Friedrichshain"] }, // Handel
 "Ring-Center I":	{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Lichtenberg"] }, // Handel
 "Ring-Center II":	{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Lichtenberg"] }, // Handel
@@ -15025,9 +15119,23 @@ streetDirectory: {
 "Ringenwalder Straße":	    { districts: ["Marzahn-Hellersdorf"], localities: ["Marzahn"] },
 "Ringsiedlung Siemensstadt":{ districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg-Nord"] },	// Siedlung
 "Ringslebenstraße":	{ districts: ["Neukölln"], localities: ["Buckow", "Gropiusstadt"] },
-"Ringstraße":	    { districts: ["Marzahn-Hellersdorf", "Reinickendorf", "Steglitz-Zehlendorf", "Tempelhof-Schöneberg"], localities: ["Hermsdorf", "Kaulsdorf", "Lichterfelde", "Mariendorf", "Tempelhof"] },	// Spielplatz
+"Ringstraße":	    { variants:  [
+                    { localities:["Hermsdorf"],           white: ["abschnitt 11", "am buchenberg", "amselgrund", "calvinstraße", "carl benz", "carl-benz", "direktion 1", "flitzesternchen", "försterei", "gehege", "hermsdorfer damm", "martin-luther-straße", "melanchthonstraße", "reinickendorf", "schulzendorfer straße", "tegeler forst"] },
+                    { localities:["Kaulsdorf"],           white: ["abschnitt 63", "brodauer straße", "evangelisch", "franz-carl-archard", "hellersdorf", "münsterberger weg", "planitzstraße", "wallstraße", "waplitzer straße", "wohnverbund", "zernsdorfer straße"] },
+                    { localities:["Lichterfelde"],        white: ["abbés", "amtsgericht", "augustastraße", "bäkestraße", "beisl", "berthold otto", "berthold-otto", "carstennstraße", "düppel", "dürerstraße", "finkensteinallee", "freiwaldauer weg", "geibelstraße", "goethe", "hindenburgdamm", "holbeinstraße", "johannes", "karlplatz", "karwendelstraße", "köhlerstraße", "kommandantenstraße", "lilienthal", "lotzestraße", "max von laue", "max-von-laue", "pestalozziplatz", "pfleidererstraße", "rhodos", "söhtstraße", "spindelmühler weg", "steglitz", "steinäckerstraße", "walter-linse-straße", "weddigenweg", "weißwasserweg"] },
+                    { localities:["Mariendorf"],          white: ["alt-mariendorf", "berolina", "blumenweg", "die kleinen sonnenblumen", "gersdorfstraße", "global village", "kaiserstraße", "kinderstübchen", "kurfürstenstraße", "mariendorf", "prühßstraße", "rahaus", "rathausstraße", "ringpark", "schindler", "skatepark", "spatzennest", "straße nr. 1", "südufer", "tempelhof", "teubertbrücke", "umspannwek", "villa kunterbunt", "wasserbetrieb", "wohnpark"] },
+                    { localities:["Tempelhof"],           white: ["attilastraße", "dresdener bahn", "johanna eck", "johanna-eck", "marienhöhle", "teltowkanal", "tempelhof", "teubertbrücke", "tsv"] },
+                    { localities:["Mariendorf", "Tempelhof"],
+                      segments:  [
+                    { from: 1,   to: 8,   parity: "both", locality: "Tempelhof" },
+                    { from: 11,  to: 99,  parity: "both", locality: "Mariendorf" },
+                    { from: 101, to: 108, parity: "both", locality: "Tempelhof" }]}
+                    ]},
+
+    // PAUSE
 
 "Ringtheater":	    { districts: ["Mitte"], localities: ["Mitte"] }, // Bühne
+"Ringweg":	        { districts: ["Treptow-Köpenick"], localities: ["Bohnsdorf"] },
 "Rinkartstraße":	{ districts: ["Treptow-Köpenick"], localities: ["Baumschulenweg"] },
 "Rinntaler Steig":	{ districts: ["Treptow-Köpenick"], localities: ["Müggelheim"] },
 "Rintelner Straße":	{ districts: ["Charlottenburg-Wilmersdorf"], localities: ["Schmargendorf"] },
@@ -17004,6 +17112,7 @@ streetDirectory: {
 "Sebnitzer Weg":	{ districts: ["Neukölln"], localities: ["Rudow"] },
 "Sedanstraße":	    { districts: ["Spandau", "Steglitz-Zehlendorf"], localities: ["Spandau", "Steglitz"] },
 
+"Seddiner Passage":	{ districts: ["Lichtenberg"], localities: ["Friedrichsfelde"] }, // Handel
 "Seddiner Straße":	{ districts: ["Lichtenberg"], localities: ["Friedrichsfelde"] }, // Kleingartenanlage
 "Seddiner Weg":	    { districts: ["Treptow-Köpenick"], localities: ["Müggelheim"] },
 "Seddinpromenade":	{ districts: ["Treptow-Köpenick"], localities: ["Schmöckwitz"] },
@@ -18092,6 +18201,8 @@ streetDirectory: {
 "Taunusviertel":    { districts: ["Tempelhof-Schöneberg"], localities: ["Lichtenrade"] },
 "Tauroggener Straße":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Charlottenburg"] },
 "Tautenburger Straße":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Lankwitz"] },
+"Taut Passage":	    { districts: ["Treptow-Köpenick"], localities: ["Bohnsdorf"] }, // Handel
+"Taut-Passage":	    { districts: ["Treptow-Köpenick"], localities: ["Bohnsdorf"] }, // Handel
 "Taxusweg":	        { districts: ["Marzahn-Hellersdorf"], localities: ["Mahlsdorf"] },
 "Taylorstraße":	    { districts: ["Steglitz-Zehlendorf"], localities: ["Dahlem"] },
 "taz":	            { districts: ["Friedrichshain-Kreuzberg"], localities: ["Kreuzberg"] },	// Kultur
@@ -18225,6 +18336,7 @@ streetDirectory: {
 "Theater unterm Dach":	    { districts: ["Pankow"], localities: ["Prenzlauer Berg"] },
 "Theaterdiscounter":{ districts: ["Mitte"], localities: ["Mitte"] }, // Verschwundene Orte
 "Theaterstudio":    { districts: ["Pankow"], localities: ["Prenzlauer Berg"] }, // Schule
+"Theaterufer":      { districts: ["Mitte"], localities: ["Tiergarten"] },
 "Thea-Rasche-Zeile":{ districts: ["Spandau"], localities: ["Kladow"] },
 "Theatergasse":	    { districts: ["Lichtenberg"], localities: ["Karlshorst"] },
 "Theaterplatz":	    { districts: ["Marzahn-Hellersdorf"], localities: ["Hellersdorf"] },
