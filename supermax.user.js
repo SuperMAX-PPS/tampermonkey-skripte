@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.3.2 Multi-Site Struktur
+// @name SuperMAX 7.3.2.1 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.3.2
+// @version 7.3.2.1
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -21094,8 +21094,8 @@ const CFG_DEFAULTS = {
         { pattern: "#(?:Siegfried Wärk|Wärk)\\b", flags: "gu", replacement: "Siegfried Wärk (CDU)" },
 
         // Tempelhof-Schöneberg – www.berlin.de/ba-tempelhof-schoeneberg/politik-und-verwaltung/ +++ AB HERBST 2026 +++
-        { pattern: "##(?:Bertram von Boxberg|von Boxberg|Boxberg)\\b", flags: "gu", replacement: "BV-Vorsteher Betram von Boxberg (Bündnis 90/Die Grünen)" },
-        { pattern: "#(?:Bertram von Boxberg|von Boxberg|Boxberg)\\b", flags: "gu", replacement: "Betram von Boxberg (Bündnis 90/Die Grünen)" },
+        { pattern: "##(?:Bertram von Boxberg|von Boxberg|Boxberg)\\b", flags: "gu", replacement: "BV-Vorsteher Bertram von Boxberg (Bündnis 90/Die Grünen)" },
+        { pattern: "#(?:Bertram von Boxberg|von Boxberg|Boxberg)\\b", flags: "gu", replacement: "Bertram von Boxberg (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Marius Brey|Brey)\\b", flags: "gu", replacement: "Stellvertretender BV-Vorsteher Marius Brey (Die Linke)" },
         { pattern: "#(?:Marius Brey|Brey)\\b", flags: "gu", replacement: "Marius Brey (Die Linke)" },
         { pattern: "##(?:Ellen Ehmke|Ehmke)\\b", flags: "gu", replacement: "Ellen Ehmke (Die Linke), Stellvertretende Bürgermeisterin und Stadträtin für Stadtentwicklung und Bürgerdienste sowie in Vertretung für Soziales" },
@@ -26619,7 +26619,7 @@ GM_registerMenuCommand('SuperMAX – Gendern (Hashtag-Regeln)', () => {
         <b>Reinickendorf +NEU+</b><br>Sascha Braun (CDU) • Emine Demirbüken-Wegner (CDU) • Alexander Ewers (SPD) • Matea Krolo (CDU) • Felix Lederle (Die Linke) • Sebastian Pieper (CDU) • Korinna Stephan (Bündnis 90/Die Grünen)<br><br>
         <b>Steglitz-Zehlendorf +NEU+</b><br>Urban Aykal (Bündnis 90/Die Grünen) • Carolina Böhm (SPD) • Patrick Steinhoff (CDU) • Dennis Egginger-Gonzalez (Die Linke) • Ulrike Kipf (Bündnis 90/Die Grünen) • René Rögner-Francke (CDU) • Konstantinos Kosmas (Bündnis 90/Die Grünen)<br><br>
         <b>Spandau +NEU+</b><br>Carola Brückner (SPD) • Frank Bewig (CDU) • Gregor Kempert (SPD) • Lars Leschewitz (Die Linke) • Thorsten Schatz (CDU) • Siegfried Wärk (CDU)<br><br>
-        <b>Tempelhof-Schöneberg +NEU+</b><br>Betram von Boxberg (Bündnis 90/Die Grünen) • Marius Brey (Die Linke) • Ellen Ehmke (Die Linke) • Saskia Ellenbeck (Bündnis 90/Die Grünen) • Marijke Höppner (SPD) • Jörn Oltmann (Bündnis 90/Die Grünen) • Matthias Steuckardt (CDU)<br><br>
+        <b>Tempelhof-Schöneberg +NEU+</b><br>Bertram von Boxberg (Bündnis 90/Die Grünen) • Marius Brey (Die Linke) • Ellen Ehmke (Die Linke) • Saskia Ellenbeck (Bündnis 90/Die Grünen) • Marijke Höppner (SPD) • Jörn Oltmann (Bündnis 90/Die Grünen) • Matthias Steuckardt (CDU)<br><br>
         <b>Treptow-Köpenick</b><br>André Grammelsdorff (CDU) • Bernd Geschanowski (AfD) • Peter Groos (SPD) • Carolin Weingart (Die Linke) •  Claudia Leistner (Bündnis 90/Die Grünen) • Marco Brauchmann (CDU) • Oliver Igel (SPD) • André Schubert (Die Linke)<br></ul>
     </div>
       <!-- Footer bleibt sichtbar -->
