@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.3.1 Multi-Site Struktur
+// @name SuperMAX 7.3.2 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.3.1
+// @version 7.3.2
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -5909,7 +5909,7 @@ streetDirectory: {
 "Freiligrathstraße":{ districts: ["Friedrichshain-Kreuzberg"], localities: ["Kreuzberg"] },
 "Freiluftkino":	    { variants:  [
                     { localities:["Friedrichshagen"],     white: ["12587", "friedrichshagen", "köpenick", "kurpark", "union"] },
-                    { localities:["Friedrichshain"],      white: ["10245", "alt-stralau", "friedrichshain", "kneipe", "neue zukunft"] },
+                    { localities:["Friedrichshain"],      white: ["10245", "alt-stralau", "friedrichshain", "biergarten", "elsenbrücke", "kneipe", "kynaststraße", "markgrafendamm", "neue zukunft", "ostkreuz", "pompeji", "treptower park"] },
                     { localities:["Friedrichshain"],      white: ["10249", "friedrichshain", "radioeins", "volkspark"] },
                     { localities:["Köpenick"],            white: ["12557", "köpenick", "möllhausenufer", "strandbad", "wendenschloss"] },
                     { localities:["Kreuzberg"],           white: ["10997", "kreuzberg", "mariannenplatz"] },
@@ -17747,6 +17747,7 @@ streetDirectory: {
 "Stefan-Heym-Platz":{ districts: ["Lichtenberg"], localities: ["Lichtenberg"] }, // Grünanlage
 "Steffelbauerstraße":	    { districts: ["Treptow-Köpenick"], localities: ["Oberschöneweide"] },
 "Steffenshagener Straße":	{ districts: ["Marzahn-Hellersdorf"], localities: ["Kaulsdorf"] },
+"Steffi-Graf-Stadion":	    { districts: ["Charlottenburg-Wilmersdorf"], localities: ["Grunewald"] }, // Stadion
 "Stegerwaldstraße":	{ districts: ["Tempelhof-Schöneberg"], localities: ["Marienfelde"] },
 "Stegeweg":	        { districts: ["Lichtenberg", "Reinickendorf"], localities: ["Falkenberg", "Reinickendorf"] },
 
@@ -21062,23 +21063,21 @@ const CFG_DEFAULTS = {
         { pattern: "##(?:Korinna Stephan|Stephan)\\b", flags: "gu", replacement: "Korinna Stephan (Bündnis 90/Die Grünen), Stadträtin für Soziales" },
         { pattern: "#(?:Korinna Stephan|Stephan)\\b", flags: "gu", replacement: "Korinna Stephan (Bündnis 90/Die Grünen)" },
 
-        // Steglitz-Zehlendorf – www.berlin.de/ba-steglitz-zehlendorf/politik-und-verwaltung/bezirksamt/
-        { pattern: "##(?:René Rögner-Francke|Rögner-Francke)\\b", flags: "gu", replacement: "BV-Vorsteher René Rögner-Francke (CDU)" },
-        { pattern: "#(?:René Rögner-Francke|Rögner-Francke)\\b", flags: "gu", replacement: "René Rögner-Francke (CDU)" },
+        // Steglitz-Zehlendorf – www.berlin.de/ba-steglitz-zehlendorf/politik-und-verwaltung/bezirksamt/ +++ AB DEZEMBER 2026 +++
+        { pattern: "##(?:Urban Aykal|Aykal)\\b", flags: "gu", replacement: "Urban Aykal (Bündnis 90/Die Grünen), Bezirksbürgermeister" },
+        { pattern: "#(?:Urban Aykal|Aykal)\\b", flags: "gu", replacement: "Urban Aykal (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Carolina Böhm|Böhm)\\b", flags: "gu", replacement: "Carolina Böhm (SPD), Stadträtin für Jugend und Gesundheit" },
         { pattern: "#(?:Carolina Böhm|Böhm)\\b", flags: "gu", replacement: "Carolina Böhm (SPD)" },
-        { pattern: "##(?:Malgorzata Sijbrandij|Sijbrandij)\\b", flags: "gu", replacement: "Malgorzata Sijbrandij (CDU), Stadträtin für Bildung, Kultur und Sport" },
-        { pattern: "#(?:Malgorzata Sijbrandij|Sijbrandij)\\b", flags: "gu", replacement: "Malgorzata Sijbrandij (CDU)" },
-        { pattern: "##(?:Maren Schellenberg|Schellenberg)\\b", flags: "gu", replacement: "Maren Schellenberg (Bündnis 90/Die Grünen), Bürgermeisterin und Stadträtin für Finanzen, Personal und Facility Management" },
-        { pattern: "#(?:Maren Schellenberg|Schellenberg)\\b", flags: "gu", replacement: "Maren Schellenberg (Bündnis 90/Die Grünen)" },
-        { pattern: "##(?:Patrick Steinhoff|Steinhoff)\\b", flags: "gu", replacement: "Patrick Steinhoff (CDU), Stadtrat für Stadtentwicklung, Schule und Sport" },
+        { pattern: "##(?:Patrick Steinhoff|Steinhoff)\\b", flags: "gu", replacement: "Patrick Steinhoff (CDU), Stadtrat für Bildung, Kultur und Sport" },
         { pattern: "#(?:Patrick Steinhoff|Steinhoff)\\b", flags: "gu", replacement: "Patrick Steinhoff (CDU)" },
-        { pattern: "##(?:Sören Grawert|Grawert)\\b", flags: "gu", replacement: "Stellvertretender BV-Vorsteher Sören Grawert (FDP)" },
-        { pattern: "#(?:Sören Grawert|Grawert)\\b", flags: "gu", replacement: "Sören Grawert (FDP)" },
-        { pattern: "##(?:Tim Richter|Richter)\\b", flags: "gu", replacement: "Tim Richter (CDU), Stellvertretender Bürgermeister und Stadtrat für Bürgerdienste und Soziales" },
-        { pattern: "#(?:Tim Richter|Richter)\\b", flags: "gu", replacement: "Tim Richter (CDU)" },
-        { pattern: "##(?:Urban Aykal|Aykal)\\b", flags: "gu", replacement: "Urban Aykal (Bündnis 90/Die Grünen), Stadtrat für Ordnung, Umwelt- und Naturschutz, Straßen und Grünflächen" },
-        { pattern: "#(?:Urban Aykal|Aykal)\\b", flags: "gu", replacement: "Urban Aykal (Bündnis 90/Die Grünen)" },
+        { pattern: "##(?:Dennis Egginger-Gonzalez|Egginger-Gonzalez)\\b", flags: "gu", replacement: "Dennis Egginger-Gonzalez (Die Linke), Stadtrat für Stadtentwicklung und Bürgerdienste" },
+        { pattern: "#(?:Dennis Egginger-Gonzalez|Egginger-Gonzalez)\\b", flags: "gu", replacement: "Dennis Egginger-Gonzalez (Die Linke)" },
+        { pattern: "##(?:Ulrike Kipf|Kipf)\\b", flags: "gu", replacement: "Ulrike Kipf (Bündnis 90/Die Grünen), Stadträtin für Ordnung, Umwelt- und Naturschutz, Straßen und Grünflächen" },
+        { pattern: "#(?:Ulrike Kipf|Kipf)\\b", flags: "gu", replacement: "Ulrike Kipf (Bündnis 90/Die Grünen)" },
+        { pattern: "##(?:René Rögner-Francke|Rögner-Francke)\\b", flags: "gu", replacement: "BV-Vorsteher René Rögner-Francke (CDU)" },
+        { pattern: "#(?:René Rögner-Francke|Rögner-Francke)\\b", flags: "gu", replacement: "René Rögner-Francke (CDU)" },
+        { pattern: "##(?:Konstantinos Kosmas|Kosmas)\\b", flags: "gu", replacement: "Stellvertretender BV-Vorsteher Konstantinos Kosmas (Bündnis 90/Die Grünen)" },
+        { pattern: "#(?:Konstantinos Kosmas|Kosmas)\\b", flags: "gu", replacement: "Konstantinos Kosmas (Bündnis 90/Die Grünen)" },
 
         // Spandau – www.berlin.de/ba-spandau/politik-und-verwaltung/bezirksamt/das-kollegium/ +++ AB HERBST 2026 +++
         { pattern: "##(?:Carola Brückner|Brückner)\\b", flags: "gu", replacement: "Stellvertretende BV-Vorsteherin Carola Brückner (SPD)" },
@@ -26618,7 +26617,7 @@ GM_registerMenuCommand('SuperMAX – Gendern (Hashtag-Regeln)', () => {
         <b>Neukölln</b><br>Karsten Schulze (CDU) • Gerrit Kringel (CDU) • Hannes Rehfeldt (CDU) • Janine Wolter (SPD) • Jochen Biedermann (Bündnis 90/Die Grünen) • Martin Hikel (SPD) • Sarah Nagel (Die Linke) • Lars Oeverdieck (SPD)<br><br>
         <b>Pankow</b><br>Oliver Jütting (Bündnis 90/Die Grünen) • Cornelius Bechtler (Bündnis 90/Die Grünen) • Dominique Krössin (Die Linke) •  Cordelia Koch (Bündnis 90/Die Grünen) • Jörn Pasternack (CDU) • Manuela Anders-Granitzki (CDU) • Rona Tietje (SPD) • David Paul (CDU)<br><br>
         <b>Reinickendorf +NEU+</b><br>Sascha Braun (CDU) • Emine Demirbüken-Wegner (CDU) • Alexander Ewers (SPD) • Matea Krolo (CDU) • Felix Lederle (Die Linke) • Sebastian Pieper (CDU) • Korinna Stephan (Bündnis 90/Die Grünen)<br><br>
-        <b>Steglitz-Zehlendorf</b><br>René Rögner-Francke (CDU) • Carolina Böhm (SPD) • Malgorzata Sijbrandij (CDU) • Maren Schellenberg (Bündnis 90/Die Grünen) • Patrick Steinhoff (CDU) • Sören Grawert (FDP) • Tim Richter (CDU) • Urban Aykal (Bündnis 90/Die Grünen)<br><br>
+        <b>Steglitz-Zehlendorf +NEU+</b><br>Urban Aykal (Bündnis 90/Die Grünen) • Carolina Böhm (SPD) • Patrick Steinhoff (CDU) • Dennis Egginger-Gonzalez (Die Linke) • Ulrike Kipf (Bündnis 90/Die Grünen) • René Rögner-Francke (CDU) • Konstantinos Kosmas (Bündnis 90/Die Grünen)<br><br>
         <b>Spandau +NEU+</b><br>Carola Brückner (SPD) • Frank Bewig (CDU) • Gregor Kempert (SPD) • Lars Leschewitz (Die Linke) • Thorsten Schatz (CDU) • Siegfried Wärk (CDU)<br><br>
         <b>Tempelhof-Schöneberg +NEU+</b><br>Betram von Boxberg (Bündnis 90/Die Grünen) • Marius Brey (Die Linke) • Ellen Ehmke (Die Linke) • Saskia Ellenbeck (Bündnis 90/Die Grünen) • Marijke Höppner (SPD) • Jörn Oltmann (Bündnis 90/Die Grünen) • Matthias Steuckardt (CDU)<br><br>
         <b>Treptow-Köpenick</b><br>André Grammelsdorff (CDU) • Bernd Geschanowski (AfD) • Peter Groos (SPD) • Carolin Weingart (Die Linke) •  Claudia Leistner (Bündnis 90/Die Grünen) • Marco Brauchmann (CDU) • Oliver Igel (SPD) • André Schubert (Die Linke)<br></ul>
