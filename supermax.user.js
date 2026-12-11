@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.3.2.1 Multi-Site Struktur
+// @name SuperMAX 7.3.2.3 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.3.2.1
+// @version 7.3.2.3
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -21109,25 +21109,43 @@ const CFG_DEFAULTS = {
         { pattern: "##(?:Matthias Steuckardt|Steuckardt)\\b", flags: "gu", replacement: "Matthias Steuckardt (CDU), Stadtrat für Schule, Sport, Weiterbildung, Kultur und Facility Management" },
         { pattern: "#(?:Matthias Steuckardt|Steuckardt)\\b", flags: "gu", replacement: "Matthias Steuckardt (CDU)" },
 
-        // Treptow-Köpenick – www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/bezirksamt/artikel.5752.php
-        { pattern: "##(?:André Grammelsdorff|Grammelsdorff)\\b", flags: "gu", replacement: "André Grammelsdorff (CDU), Stellvertretender Bürgermeister und Stadtrat für Jugend" },
-        { pattern: "#(?:André Grammelsdorff|Grammelsdorff)\\b", flags: "gu", replacement: "André Grammelsdorff (CDU)" },
-        { pattern: "##(?:Bernd Geschanowski|Geschanowski)\\b", flags: "gu", replacement: "Bernd Geschanowski (AfD), Stadtrat für Öffentliche Ordnung" },
-        { pattern: "#(?:Bernd Geschanowski|Geschanowski)\\b", flags: "gu", replacement: "Bernd Geschanowski (AfD)" },
-        { pattern: "##(?:Peter Groos|Groos)\\b", flags: "gu", replacement: "BV-Vorsteher Peter Groos (SPD)" },
-        { pattern: "#(?:Peter Groos|Groos)\\b", flags: "gu", replacement: "Peter Groos (SPD)" },
+        // Treptow-Köpenick – www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/bezirksamt/artikel.5752.php +++ AB DEZEMBER 2026 +++
+        { pattern: "##(?:Guido Filips|Filips)\\b", flags: "gu", replacement: "Guido Filips (Die Linke), Bürgermeister und Stadtrat für Bürgerdienste, Personal, Finanzen, Immobilien und Wirtschaft" },
+        { pattern: "#(?:Guido Filips|Filips)\\b", flags: "gu", replacement: "Guido Filips (Die Linke)" },
         { pattern: "##(?:Carolin Weingart|Weingart)\\b", flags: "gu", replacement: "Carolin Weingart (Die Linke), Stadträtin für Soziales, Gesundheit, Arbeit und Teilhabe" },
         { pattern: "#(?:Carolin Weingart|Weingart)\\b", flags: "gu", replacement: "Carolin Weingart (Die Linke)" },
-        { pattern: "##(?:Claudia Leistner|Leistner)\\b", flags: "gu", replacement: "Claudia Leistner (Bündnis 90/Die Grünen), Stadträtin für Stadtentwicklung, Straßen, Grünflächen und Umwelt" },
-        { pattern: "#(?:Claudia Leistner|Leistner)\\b", flags: "gu", replacement: "Claudia Leistner (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Marco Brauchmann|Brauchmann)\\b", flags: "gu", replacement: "Marco Brauchmann (CDU), Stadtrat für Weiterbildung, Schule, Kultur und Sport" },
         { pattern: "#(?:Marco Brauchmann|Brauchmann)\\b", flags: "gu", replacement: "Marco Brauchmann (CDU)" },
-        { pattern: "##(?:Oliver Igel|Igel)\\b", flags: "gu", replacement: "Oliver Igel (SPD), Bürgermeister und Stadtrat für Bürgerdienste, Personal, Finanzen, Immobilien und Wirtschaft" },
-        { pattern: "#(?:Oliver Igel|Igel)\\b", flags: "gu", replacement: "Oliver Igel (SPD)" },
-        { pattern: "##(?:André Schubert|Schubert)\\b", flags: "gu", replacement: "Stellvertretende BV-Vorsteher André Schubert (Die Linke)" },
+        { pattern: "##(?:Alexander Freier-Winterwerb|Freier-Winterwerb)\\b", flags: "gu", replacement: "Alexander Freier-Winterwerb (SPD), Stadtrat" },
+        { pattern: "#(?:Alexander Freier-Winterwerb|Freier-Winterwerb)\\b", flags: "gu", replacement: "Alexander Freier-Winterwerb (SPD)" },
+        { pattern: "##(?:André Schubert|Schubert)\\b", flags: "gu", replacement: "BV-Vorsteher André Schubert (Die Linke)" },
         { pattern: "#(?:André Schubert|Schubert)\\b", flags: "gu", replacement: "André Schubert (Die Linke)" },
+        { pattern: "##(?:Peter Groos|Groos)\\b", flags: "gu", replacement: "Stellvertretende BV-Vorsteher Peter Groos (SPD)" },
+        { pattern: "#(?:Peter Groos|Groos)\\b", flags: "gu", replacement: "Peter Groos (SPD)" },
 
-        // Abgeordnetenhaus 2026
+        // ALTER STAND BIS 10.12.2026
+        // { pattern: "##(?:André Grammelsdorff|Grammelsdorff)\\b", flags: "gu", replacement: "André Grammelsdorff (CDU), Stellvertretender Bürgermeister und Stadtrat für Jugend" },
+        { pattern: "##(?:André Grammelsdorff|Grammelsdorff)\\b", flags: "gu", replacement: "André Grammelsdorff (CDU)" },
+        { pattern: "#(?:André Grammelsdorff|Grammelsdorff)\\b", flags: "gu", replacement: "André Grammelsdorff (CDU)" },
+        // { pattern: "##(?:Bernd Geschanowski|Geschanowski)\\b", flags: "gu", replacement: "Bernd Geschanowski (AfD), Stadtrat für Öffentliche Ordnung" },
+        { pattern: "##(?:Bernd Geschanowski|Geschanowski)\\b", flags: "gu", replacement: "Bernd Geschanowski (AfD)" },
+        { pattern: "#(?:Bernd Geschanowski|Geschanowski)\\b", flags: "gu", replacement: "Bernd Geschanowski (AfD)" },
+        { pattern: "##(?:Michael Gleichmann|Gleichmann)\\b", flags: "gu", replacement: "Michael Gleichmann, AfD.Fraktionsvorsitzender" },
+        { pattern: "#(?:Michael Gleichmann|Gleichmann)\\b", flags: "gu", replacement: "Michael Gleichmann (AfD)" },
+        { pattern: "##(?:Christian Krüger|Krüger)\\b", flags: "gu", replacement: "Christian Krüger (AfD)" },
+        { pattern: "#(?:Christian Krüger|Krüger)\\b", flags: "gu", replacement: "Christian Krüger (AfD)" },
+        // { pattern: "##(?:Claudia Leistner|Leistner)\\b", flags: "gu", replacement: "Claudia Leistner (Bündnis 90/Die Grünen), Stadträtin für Stadtentwicklung, Straßen, Grünflächen und Umwelt" },
+        // { pattern: "#(?:Claudia Leistner|Leistner)\\b", flags: "gu", replacement: "Claudia Leistner (Bündnis 90/Die Grünen)" },
+        { pattern: "##(?:Claudia Leistner|Leistner)\\b", flags: "gu", replacement: "Claudia Leistner (Bündnis 90/Die Grünen)" },
+        { pattern: "#(?:Claudia Leistner|Leistner)\\b", flags: "gu", replacement: "Claudia Leistner (Bündnis 90/Die Grünen)" },
+        { pattern: "##(?:Oliver Igel|Igel)\\b", flags: "gu", replacement: "Oliver Igel (SPD), ehemaliger Bürgermeister und Stadtrat für Bürgerdienste, Personal, Finanzen, Immobilien und Wirtschaft" },
+        { pattern: "#(?:Oliver Igel|Igel)\\b", flags: "gu", replacement: "Oliver Igel (SPD)" },
+        // { pattern: "##(?:André Schubert|Schubert)\\b", flags: "gu", replacement: "Stellvertretende BV-Vorsteher André Schubert (Die Linke)" },
+        // { pattern: "#(?:André Schubert|Schubert)\\b", flags: "gu", replacement: "André Schubert (Die Linke)" },
+        { pattern: "##(?:Gregor Gysi|Gysi)\\b", flags: "gu", replacement: "Gregor Gysi (Die Linke), Abgeordneter für den Wahlkreis Treptow-Köpenick im Deutschen Bundestag" },
+        { pattern: "#(?:Gregor Gysi|Gysi)\\b", flags: "gu", replacement: "Gregor Gysi (Die Linke)" },
+
+        // Abgeordnetenhauswahl 2026
         { pattern: "##(?:Asya Șenyüz|Șenyüz)\\b", flags: "gu", replacement: "Asya Șenyüz (Die Linke, gewählt auf Liste 07 - Tempelhof-Schöneberg)" },
         { pattern: "#(?:Asya Șenyüz|Șenyüz)\\b", flags: "gu", replacement: "Asya Șenyüz (Die Linke)" },
         { pattern: "##(?:Julian Adrat|Adrat)\\b", flags: "gu", replacement: "Julian Adrat (AfD, gewählt auf Liste Berlin)" },
@@ -26620,7 +26638,7 @@ GM_registerMenuCommand('SuperMAX – Gendern (Hashtag-Regeln)', () => {
         <b>Steglitz-Zehlendorf +NEU+</b><br>Urban Aykal (Bündnis 90/Die Grünen) • Carolina Böhm (SPD) • Patrick Steinhoff (CDU) • Dennis Egginger-Gonzalez (Die Linke) • Ulrike Kipf (Bündnis 90/Die Grünen) • René Rögner-Francke (CDU) • Konstantinos Kosmas (Bündnis 90/Die Grünen)<br><br>
         <b>Spandau +NEU+</b><br>Carola Brückner (SPD) • Frank Bewig (CDU) • Gregor Kempert (SPD) • Lars Leschewitz (Die Linke) • Thorsten Schatz (CDU) • Siegfried Wärk (CDU)<br><br>
         <b>Tempelhof-Schöneberg +NEU+</b><br>Bertram von Boxberg (Bündnis 90/Die Grünen) • Marius Brey (Die Linke) • Ellen Ehmke (Die Linke) • Saskia Ellenbeck (Bündnis 90/Die Grünen) • Marijke Höppner (SPD) • Jörn Oltmann (Bündnis 90/Die Grünen) • Matthias Steuckardt (CDU)<br><br>
-        <b>Treptow-Köpenick</b><br>André Grammelsdorff (CDU) • Bernd Geschanowski (AfD) • Peter Groos (SPD) • Carolin Weingart (Die Linke) •  Claudia Leistner (Bündnis 90/Die Grünen) • Marco Brauchmann (CDU) • Oliver Igel (SPD) • André Schubert (Die Linke)<br></ul>
+        <b>Treptow-Köpenick +NEU+</b><br>Guido Filips (Die Linke) • Carolin Weingart (Die Linke) • Marco Brauchmann (CDU) • Alexander Freier-Winterwerb (SPD) • André Schubert (Die Linke) • Peter Groos (SPD)<br></ul>
     </div>
       <!-- Footer bleibt sichtbar -->
       <div style="margin-top:12px;flex:0 0 auto;display:flex;justify-content:flex-end">
