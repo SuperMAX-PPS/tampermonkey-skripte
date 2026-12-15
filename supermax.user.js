@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.3.2.3 Multi-Site Struktur
+// @name SuperMAX 7.3.3 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.3.2.3
+// @version 7.3.3
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -16364,6 +16364,7 @@ streetDirectory: {
                     { localities:["Johannisthal"],        white: ["hans grade", "hans-grade", "hans-grade-schule", "hans grade schule", "heubergerweg"] },
                     { localities:["Johannisthal"],        white: ["melli beese", "melli-beese", "melli-beese-schule", "melli-beese-grundschule", "melli beese schule", "melli beese grundschule", "engelhardstraße"] },
                     { localities:["Johannisthal"],        white: ["schule am ginkobaum", "grundschule am ginkobaum", "ginkobaumschule", "springbornstraße"] },
+                    { localities:["Karlshorst"],	      white: ["grundschule", "ganztagsschule", "grafenauer weg"] }, // im Bau, ab Schuljahr 2027/2028
                     { localities:["Karlshorst"],	      white: ["17. schule", "11k17", "zukunftscampus", "römerweg"] },
                     { localities:["Karlshorst"],	      white: ["hans-und-hilde-coppi", "coppi-gym", "römerweg"] },
                     { localities:["Karlshorst"],	      white: ["karlshorster schule", "karlshorster-schule", "karlshorster grundschule", "lisztstraße"] },
@@ -20669,6 +20670,8 @@ const CFG_DEFAULTS = {
         { pattern: "\\b(Prime-Time|Prime Time)", flags: "gu", replacement: "Primetime" },
         { pattern: "\\bRiesterrente", flags: "gu", replacement: "Riester-Rente" },
         { pattern: "\\bRock'n'Roll", flags: "gu", replacement: "Rock\u202F'n'\u202FRoll" },
+        { pattern: "\\bRock ‚n‘ Roll", flags: "gu", replacement: "Rock\u202F'n'\u202FRoll" }, // CUE-Bugfix
+        { pattern: "\\bRock‚n‘Roll", flags: "gu", replacement: "Rock\u202F'n'\u202FRoll" },   // CUE-Bugfix
         { pattern: "\\bRock-and-Roll", flags: "gu", replacement: "Rock and Roll" },
         { pattern: "\\b(Rukola|Rukolla|Rukkolla|Rukkola)", flags: "gu", replacement: "Rucola" },
         { pattern: "\\bscheinbar", flags: "gu", replacement: "anscheinend" },
