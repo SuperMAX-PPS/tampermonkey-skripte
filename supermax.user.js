@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name SuperMAX 7.3.3 Multi-Site Struktur
+// @name SuperMAX 7.3.4 Multi-Site Struktur
 // @namespace https://www.berliner-woche.de/
-// @version 7.3.3
+// @version 7.3.4
 // @author Frank Luhn, Berliner Woche ©2026
 // @description SuperPORT (Textfelderkennung) | SuperSHIRT | SuperLINK | SuperERASER | SuperRED | SuperNOTES | SuperMAX (RegEx)
 // @updateURL https://raw.githubusercontent.com/SuperMAX-PPS/tampermonkey-skripte/main/supermax.user.js
@@ -9941,9 +9941,11 @@ streetDirectory: {
                     ]},
 "Kinderfreibad Monbijou":	{ districts: ["Mitte"], localities: ["Mitte"] }, // Badestelle
 "Kinderhof":	    { districts: ["Mitte"], localities: ["Moabit"] }, // Spielplatz
-"Kindermuseum Berlin":	    { districts: ["Mitte"], localities: ["Gesundbrunnen"] }, // Museum
-"Kindermuseum im FEZ":	    { districts: ["Treptow-Köpenick"], localities: ["Oberschöneweide"] }, // Museum
-"Kindermuseum":	    { districts: ["Treptow-Köpenick"], localities: ["Oberschöneweide"] }, // Museum
+"Kindermuseum":	    { variants:  [
+                    { localities:["Gesundbrunnen"],       white: ["13359", "fabrik", "labyrinth", "wedding", "osloer straße"] },
+                    { localities:["Lichtenrade"],         white: ["12307", "alte mälzerei", "unterm dach", "tempelhof", "steinstraße"] },
+                    { localities:["Oberschöneweide"],     white: ["12459", "fez", "köpenick", "straße zum fez", "wuhlheide"] },
+                    ]},
 "KinderOase":	    { districts: ["Friedrichshain-Kreuzberg"], localities: ["Friedrichshain"] }, // Spielplatz
 "Kindl Boulevard":	{ districts: ["Neukölln"], localities: ["Neukölln"] }, // Handel
 "Kindl-Boulevard":	{ districts: ["Neukölln"], localities: ["Neukölln"] }, // Handel
@@ -20289,7 +20291,7 @@ const CFG_DEFAULTS = {
         { pattern: "\\b(\\d{1,2})\\.\\s*12\\.", flags: "gu", replacement: "$(1). Dezember" },
         { pattern: "\\b0([1-9])\\. (?=Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)", flags: "gu", replacement: "$(1). " },
         { pattern: "\\b(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\\s*[-–]\\s*(\\d{1,2})", flags: "gu", replacement: "$(1) bis $(2)" },
-        { pattern: "\\.\\s*(Weitere Teilnahmebedingungen und Datenschutzhinweise)", flags: "gu", replacement: ` 2026. $(1)` }, // DEBUGGING FÜR VERLOSUNGEN - Kalenderjahr manuell anpassen!
+        { pattern: "\\.\\s*(Weitere Teilnahmebedingungen und Datenschutzhinweise)", flags: "gu", replacement: ` 2027. $(1)` }, // DEBUGGING FÜR VERLOSUNGEN - Kalenderjahr manuell anpassen!
 
         // Wochentage und Datumsangaben formatieren
         { pattern: "\\b(Mo|Di|Mi|Do|Fr|Sa|So)\\.", flags: "gu", replacement: "$(1)" }, // Punkt bei abgekürztem Wochentag entfernen
@@ -21033,20 +21035,25 @@ const CFG_DEFAULTS = {
         { pattern: "#(?:Lars Oeverdieck|Oeverdieck)\\b", flags: "gu", replacement: "Lars Oeverdieck (SPD)" },
 
         // Pankow – www.berlin.de/ba-pankow/politik-und-verwaltung/bezirksamt/
+        { pattern: "##(?:Jonas Teune|Teune)\\b", flags: "gu", replacement: "Jonas Teune (Die Linke), Bürgermeister und Stadtrat für Finanzen, Personal, Weiterbildung und Kultur, Wirtschaftsförderung" }, // NEUER BÜRGERMEISTER
+        { pattern: "#(?:Jonas Teune|Teune)\\b", flags: "gu", replacement: "Jonas Teune (Die Linke)" }, // NEUER BÜRGERMEISTER
         { pattern: "##(?:Oliver Jütting|Jütting)\\b", flags: "gu", replacement: "BV-Vorsteher Oliver Jütting (Bündnis 90/Die Grünen)" },
         { pattern: "#(?:Oliver Jütting|Jütting)\\b", flags: "gu", replacement: "Oliver Jütting (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Cornelius Bechtler|Bechtler)\\b", flags: "gu", replacement: "Cornelius Bechtler (Bündnis 90/Die Grünen), Stadtrat für Stadtentwicklung und Bürgerdienste, Jugend und Familie" },
         { pattern: "#(?:Cornelius Bechtler|Bechtler)\\b", flags: "gu", replacement: "Cornelius Bechtler (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Dominique Krössin|Krössin)\\b", flags: "gu", replacement: "Dominique Krössin (Die Linke), Leiterin des Amtes für Weiterbildung und Kultur" },
         { pattern: "#(?:Dominique Krössin|Krössin)\\b", flags: "gu", replacement: "Dominique Krössin (Die Linke)" },
-        { pattern: "##(?:Cordelia Koch|Koch)\\b", flags: "gu", replacement: "Cordelia Koch (Bündnis 90/Die Grünen), Bürgermeisterin und Stadträtin für Finanzen, Personal, Weiterbildung und Kultur, Wirtschaftsförderung" },
+        // { pattern: "##(?:Cordelia Koch|Koch)\\b", flags: "gu", replacement: "Cordelia Koch (Bündnis 90/Die Grünen), Bürgermeisterin und Stadträtin für Finanzen, Personal, Weiterbildung und Kultur, Wirtschaftsförderung" },
+        // { pattern: "#(?:Cordelia Koch|Koch)\\b", flags: "gu", replacement: "Cordelia Koch (Bündnis 90/Die Grünen)" },
+        { pattern: "##(?:Cordelia Koch|Koch)\\b", flags: "gu", replacement: "Cordelia Koch (Bündnis 90/Die Grünen)" },
         { pattern: "#(?:Cordelia Koch|Koch)\\b", flags: "gu", replacement: "Cordelia Koch (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Jörn Pasternack|Pasternack)\\b", flags: "gu", replacement: "Jörn Pasternack (CDU), Stadtrat für Schule, Sport und Facility Management" },
         { pattern: "#(?:Jörn Pasternack|Pasternack)\\b", flags: "gu", replacement: "Jörn Pasternack (CDU)" },
         { pattern: "##(?:Manuela Anders-Granitzki|Anders-Granitzki)\\b", flags: "gu", replacement: "Manuela Anders-Granitzki (CDU), Stellvertretende Bürgermeisterin und Stadträtin für Ordnungsamt, Straßen- und Grünflächenamt und dem Umwelt- und Naturschutzamt" },
         { pattern: "#(?:Manuela Anders-Granitzki|Anders-Granitzki)\\b", flags: "gu", replacement: "Manuela Anders-Granitzki (CDU)" },
         // { pattern: "##(?:Rona Tietje|Tietje)\\b", flags: "gu", replacement: "Rona Tietje (SPD), Stadträtin für Jugend und Familie" },
-        // { pattern: "#(?:Rona Tietje|Tietje)\\b", flags: "gu", replacement: "Rona Tietje (SPD)" },
+        { pattern: "##(?:Rona Tietje|Tietje)\\b", flags: "gu", replacement: "Rona Tietje (SPD)" },
+        { pattern: "#(?:Rona Tietje|Tietje)\\b", flags: "gu", replacement: "Rona Tietje (SPD)" },
         { pattern: "##(?:David Paul|Paul)\\b", flags: "gu", replacement: "Stellvertretender BV-Vorsteher David Paul (CDU)" },
         { pattern: "#(?:David Paul|Paul)\\b", flags: "gu", replacement: "David Paul (CDU)" },
 
@@ -21107,7 +21114,7 @@ const CFG_DEFAULTS = {
         { pattern: "#(?:Saskia Ellenbeck|Ellenbeck)\\b", flags: "gu", replacement: "Saskia Ellenbeck (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Marijke Höppner|Höppner)\\b", flags: "gu", replacement: "Marijke Höppner (SPD), Stadträtin für Jugend und Gesundheit" },
         { pattern: "#(?:Marijke Höppner|Höppner)\\b", flags: "gu", replacement: "Marijke Höppner (SPD)" },
-        { pattern: "##(?:Jörn Oltmann|Oltmann)\\b", flags: "gu", replacement: "Jörn Oltmann (Bündnis 90/Die Grünen), Bürgermeister für Finanzen, Personal, Wirtschaftsförderung und Koordination" },
+        { pattern: "##(?:Jörn Oltmann|Oltmann)\\b", flags: "gu", replacement: "Jörn Oltmann (Bündnis 90/Die Grünen), Bürgermeister und Stadtrat für Finanzen, Personal, Wirtschaftsförderung und Koordination" },
         { pattern: "#(?:Jörn Oltmann|Oltmann)\\b", flags: "gu", replacement: "Jörn Oltmann (Bündnis 90/Die Grünen)" },
         { pattern: "##(?:Matthias Steuckardt|Steuckardt)\\b", flags: "gu", replacement: "Matthias Steuckardt (CDU), Stadtrat für Schule, Sport, Weiterbildung, Kultur und Facility Management" },
         { pattern: "#(?:Matthias Steuckardt|Steuckardt)\\b", flags: "gu", replacement: "Matthias Steuckardt (CDU)" },
@@ -26636,7 +26643,7 @@ GM_registerMenuCommand('SuperMAX – Gendern (Hashtag-Regeln)', () => {
         <b>Marzahn-Hellersdorf</b><br>Stefan Suck (CDU) • Gordon Lemm (SPD) • Heike Wessoly (CDU) • Juliane Witt (Die Linke) • Nadja Zivkovic (CDU) • Stefan Bley (CDU) •  Luise Lehmann (SPD)<br><br>
         <b>Mitte</b><br>Benjamin Fritz (CDU) • Jelisaweta Kamm (Bündnis 90/Die Grünen) • Carsten Spallek (CDU) • Christoph Keller (Die Linke) • Christopher Schriner (Bündnis 90/Die Grünen) • Ephraim Gothe (SPD) • Stefanie Remlinger (Bündnis 90/Die Grünen) • Martin Leuschner (CDU)<br><br>
         <b>Neukölln</b><br>Karsten Schulze (CDU) • Gerrit Kringel (CDU) • Hannes Rehfeldt (CDU) • Janine Wolter (SPD) • Jochen Biedermann (Bündnis 90/Die Grünen) • Martin Hikel (SPD) • Sarah Nagel (Die Linke) • Lars Oeverdieck (SPD)<br><br>
-        <b>Pankow</b><br>Oliver Jütting (Bündnis 90/Die Grünen) • Cornelius Bechtler (Bündnis 90/Die Grünen) • Dominique Krössin (Die Linke) •  Cordelia Koch (Bündnis 90/Die Grünen) • Jörn Pasternack (CDU) • Manuela Anders-Granitzki (CDU) • Rona Tietje (SPD) • David Paul (CDU)<br><br>
+        <b>Pankow</b><br>Jonas Teune (Die Linke) • Oliver Jütting (Bündnis 90/Die Grünen) • Cornelius Bechtler (Bündnis 90/Die Grünen) • Dominique Krössin (Die Linke) •  Cordelia Koch (Bündnis 90/Die Grünen) • Jörn Pasternack (CDU) • Manuela Anders-Granitzki (CDU) • Rona Tietje (SPD) • David Paul (CDU)<br><br>
         <b>Reinickendorf +NEU+</b><br>Sascha Braun (CDU) • Emine Demirbüken-Wegner (CDU) • Alexander Ewers (SPD) • Matea Krolo (CDU) • Felix Lederle (Die Linke) • Sebastian Pieper (CDU) • Korinna Stephan (Bündnis 90/Die Grünen)<br><br>
         <b>Steglitz-Zehlendorf +NEU+</b><br>Urban Aykal (Bündnis 90/Die Grünen) • Carolina Böhm (SPD) • Patrick Steinhoff (CDU) • Dennis Egginger-Gonzalez (Die Linke) • Ulrike Kipf (Bündnis 90/Die Grünen) • René Rögner-Francke (CDU) • Konstantinos Kosmas (Bündnis 90/Die Grünen)<br><br>
         <b>Spandau +NEU+</b><br>Carola Brückner (SPD) • Frank Bewig (CDU) • Gregor Kempert (SPD) • Lars Leschewitz (Die Linke) • Thorsten Schatz (CDU) • Siegfried Wärk (CDU)<br><br>
